@@ -1,0 +1,61 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@* @model IEnumerable<EmployeeCrud.Models.ProfileUpload>
+<table class="table table-bordered table-hover">
+
+    <thead class="table-light">
+
+        <tr>
+
+            <th>FILE NAME</th>
+
+            <th>FILE SIZE</th>
+
+            <th>TOTAL RECORD</th>
+
+            <th>CURRENT STATUS</th>
+
+            <th>UPLOADED DATE</th>
+
+            <th>ACTION</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.FileName</td>
+                <td>@Math.Round(item.FileSize / 1024.0 / 1024.0, 2))MB</td>
+                <td>@item.TotalRecords</td>
+                <td>
+                    @if (item.Status == "Completed")
+                    {
+                        <span class="badge bg-success">
+                            Completed
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-info">
+                            In-Progress
+                        </span>
+                    }
+                </td>
+                <td>@item.UploadedDate.ToString("dd-MMM-yyyy hh:mm:ss:tt")</td>
+                <td>
+                    <a asp-action="Download"
+                    asp-route-fileName="@item.FileName">
+                    <i class="bg bi-download"></i>  </a>
+                  
+                    </td>
+            </tr>
+            }
+           </tbody>
+          </table>
+         *@

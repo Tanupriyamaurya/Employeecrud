@@ -1,0 +1,190 @@
+@model IEnumerable<EmployeeCrud.Models.Employee>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+<div class="card p-3 mb-4">
+    <form method="get" class="row align-items-end">
+
+        <div class="col-md-3">
+            <label class="form-label">Department</label>
+
+            <select name="departmentId" class="form-control">
+                <option value="">All Departments</option>
+
+                @foreach (var dept in ViewBag.Departments)
+                {
+                    <option value="@dept.ID">
+                        @dept.DepartmentName
+                    </option>
+                }
+            </select>
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label">Search Employee</label>
+
+            <input type="text"
+                   name="searchString"
+                   class="form-control"
+                   placeholder="Enter Name or Code" />
+        </div>
+
+        <div class="col-md-2">
+            <button type="submit"
+                    class="btn btn-primary w-100">
+                Search
+            </button>
+        </div>
+
+        <div class="col-md-2">
+            <a asp-action="Index"
+               class="btn btn-secondary w-100">
+                Reset
+            </a>
+        </div>
+
+    </form>
+</div>
+<p>
+    <div class="mb-3">
+        <a asp-action="Create"
+           class="btn btn-success">
+            + Create Employee
+        </a>
+    </div>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.EmployeeCode)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FirstName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.LastName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Email)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Phone)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.JoiningDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Salary)
+            </th>
+           
+            <th>
+               Department
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IsActive)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.EmployeeCode)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.FirstName)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.LastName)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Email)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Phone)
+            </td>
+            <td>
+                    @(item.JoiningDate?.ToString("dd/MM/yyyy"))
+                </td>
+            <td>
+                @Html.DisplayFor(model => item.Salary)
+            </td>
+           
+                   
+                <td>@item.DepartmentName</td>
+                <td>
+                    @(item.IsActive ? "Yes" : "No")
+                </td>
+
+ 
+           
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+<div class="mt-3">
+
+    <p>
+        @ViewBag.StartRecord - @ViewBag.EndRecord of @ViewBag.TotalRecords 
+    </p>
+    <nav>
+        <ul class="pagination mb-0 justify-content-end">
+
+            <!-- PREV -->
+            @if (ViewBag.CurrentPage > 1)
+            {
+                <li class="page-item">
+                    <a class="page-link"
+                       asp-action="Index"
+                       asp-route-page="@(ViewBag.CurrentPage - 1)"
+                       asp-route-searchString="@Context.Request.Query["searchString"]"
+                       asp-route-departmentId="@Context.Request.Query["departmentId"]">
+                        &laquo;
+                    </a>
+                </li>
+            }
+
+            <!-- PAGE NUMBERS -->
+            @for (int i = 1; i <= ViewBag.TotalPages; i++)
+            {
+                <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                    <a class="page-link"
+                       asp-action="Index"
+                       asp-route-page="@i"
+                       asp-route-searchString="@Context.Request.Query["searchString"]"
+                       asp-route-departmentId="@Context.Request.Query["departmentId"]">
+                        @i
+                    </a>
+                </li>
+            }
+
+            <!-- NEXT -->
+            @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+            {
+                <li class="page-item">
+                    <a class="page-link"
+                       asp-action="Index"
+                       asp-route-page="@(ViewBag.CurrentPage + 1)"
+                       asp-route-searchString="@Context.Request.Query["searchString"]"
+                       asp-route-departmentId="@Context.Request.Query["departmentId"]">
+                        &raquo;
+                    </a>
+                </li>
+            }
+
+        </ul>
+    </nav>
+</div>
+
+</div>
+</div>

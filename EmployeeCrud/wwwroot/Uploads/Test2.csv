@@ -1,0 +1,7 @@
+EmployeeCode,FirstName,LastName,Email,PhoneNo,JoiningDate,Salary,IsActive,DepartmentID
+16,Deepak,Srivastava,deepak@gmail.com,6790700780,5/21/2021 12:00:00 AM,17900,yes,HR
+17,Ashish,Srivastava,Ashish@gmail.com,6600700780,3/16/2019 12:00:00 AM,23000,yes,Finance
+18,Anurag,singh,Anurag@gmail.com,9872969080,9/9/2017 12:00:00 AM,96789,No,IT
+16,Deepak,Srivastava,deepak@gmail.com,6790700780,5/21/2021 12:00:00 AM,17900,yes,HR
+19,Abhishek,Jaisawal,abhishek@gmail.com,9857290089,8/9/2022 12:00:00 AM,78000,No,Marketing
+20,Devendra,Pal,devendra@gmail.com,8907967352,3/2/2021 12:00:00 AM,67900,yes,IT
